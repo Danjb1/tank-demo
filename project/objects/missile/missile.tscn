@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://blrfb4kq2cofl"]
+
+[ext_resource type="Material" uid="uid://cnxw2nk2br2kb" path="res://materials/missile.tres" id="1_2l6h7"]
+[ext_resource type="Script" uid="uid://crg7n6dvycimh" path="res://objects/missile/missile.gd" id="1_hncex"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_hncex"]
+material = ExtResource("1_2l6h7")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hncex"]
+
+[node name="Missile" type="CharacterBody3D"]
+collision_layer = 4
+script = ExtResource("1_hncex")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("SphereMesh_hncex")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_hncex")

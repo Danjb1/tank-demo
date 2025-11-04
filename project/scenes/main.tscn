@@ -1,0 +1,61 @@
+[gd_scene load_steps=8 format=3 uid="uid://dghtk4we51h3t"]
+
+[ext_resource type="PackedScene" uid="uid://dsphurtfsevsl" path="res://characters/player/player.tscn" id="1_0wfyh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0wfyh"]
+sky_top_color = Color(0.549927, 0.768348, 0.949813, 1)
+sky_horizon_color = Color(0.54778, 0.74673, 0.670815, 1)
+ground_bottom_color = Color(0.15144, 0.260842, 0.167759, 1)
+ground_horizon_color = Color(0.54778, 0.74673, 0.670815, 1)
+ground_curve = 0.025
+
+[sub_resource type="Sky" id="Sky_sugp2"]
+sky_material = SubResource("ProceduralSkyMaterial_0wfyh")
+
+[sub_resource type="Environment" id="Environment_0wfyh"]
+background_mode = 2
+sky = SubResource("Sky_sugp2")
+ambient_light_color = Color(1, 1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0wfyh"]
+size = Vector3(500, 1, 500)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wfyh"]
+albedo_color = Color(0.177888, 0.322982, 0.158797, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sugp2"]
+material = SubResource("StandardMaterial3D_0wfyh")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_0wfyh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.833187, 0.4913, 0.253819, 0.0596709, -0.536189, 0.841986, 0.549763, -0.686386, -0.476062, 0, 19.7668, 0)
+shadow_enabled = true
+shadow_opacity = 0.75
+shadow_blur = 8.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_0wfyh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(250, 0, 0, 0, 250, 0, 0, 0, 250, 0.0853081, 0.112152, 0.0408936)
+mesh = SubResource("PlaneMesh_sugp2")
+skeleton = NodePath("../..")
+
+[node name="Player" parent="." instance=ExtResource("1_0wfyh")]
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="Player"]
+remote_path = NodePath("../../CameraPivot")
+update_rotation = false
+update_scale = false
+
+[node name="CameraPivot" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(-0.831266, 0.373091, -0.412068, 5.86762e-08, 0.741297, 0.671177, 0.555875, 0.557927, -0.616215, -8.91014, 21.5238, -15.0679)

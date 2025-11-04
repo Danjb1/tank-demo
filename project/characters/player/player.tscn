@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dsphurtfsevsl"]
+
+[ext_resource type="PackedScene" uid="uid://caeb5uw7pmsa3" path="res://models/Recon_Tank/reconTank.fbx" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://qab6okpuarlc" path="res://characters/player/player.gd" id="1_xxgcw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o5qli"]
+size = Vector3(3.555, 3.025, 6.15)
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+script = ExtResource("1_xxgcw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.49, 0)
+shape = SubResource("BoxShape3D_o5qli")
+
+[node name="TankModel" parent="." instance=ExtResource("1_3vyb7")]
+unique_name_in_owner = true
